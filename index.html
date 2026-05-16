@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XIREN OUTDOOR | Premium Coastal Outdoor Gear</title>
+  <style>
+    :root {
+      --bg: #041a2f;
+      --bg-soft: #0b2d4a;
+      --card: rgba(255, 255, 255, 0.08);
+      --text: #eaf4ff;
+      --muted: #9cc2e6;
+      --accent: #4ec5ff;
+      --accent-2: #8af0ff;
+      --shadow: 0 20px 50px rgba(0, 20, 45, 0.45);
+      --radius: 18px;
+      --maxw: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "Inter", "Segoe UI", "PingFang SC", sans-serif; background: radial-gradient(circle at 20% 10%, #0d3e65 0%, var(--bg) 40%, #02101f 100%); color: var(--text); scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    img { width: 100%; display: block; object-fit: cover; }
+
+    .container { width: min(92%, var(--maxw)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(2, 15, 31, 0.6);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+    .logo { font-size: 1.2rem; letter-spacing: 0.12em; font-weight: 700; }
+    .menu { display: flex; gap: 1.4rem; color: var(--muted); font-size: 0.95rem; }
+
+    section { padding: 72px 0; }
+    h2 { margin: 0 0 24px; font-size: clamp(1.4rem, 2.2vw, 2.2rem); letter-spacing: 0.05em; }
+    .subtitle { color: var(--muted); line-height: 1.7; max-width: 760px; }
+
+    .hero {
+      padding-top: 18px;
+    }
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      min-height: 62vh;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.75s cubic-bezier(.2,.65,.2,1);
+      height: 62vh;
+    }
+    .slide {
+      min-width: 100%;
+      position: relative;
+      isolation: isolate;
+    }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(3,16,28,.72), rgba(14,68,104,.28));
+      z-index: 1;
+    }
+    .slide-content {
+      position: absolute;
+      left: 8%;
+      bottom: 12%;
+      z-index: 2;
+      max-width: 560px;
+      animation: floatIn 1.2s ease both;
+    }
+    .slide h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: .04em;
+    }
+    .slide p { margin: 0 0 20px; color: #d4eaff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #03233d;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+
+    .dots { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; }
+    .dot.active { background: white; box-shadow: 0 0 0 6px rgba(255,255,255,.18); }
+
+    .card-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transform: translateY(28px);
+      opacity: 0;
+      transition: all .7s ease;
+    }
+    .card.reveal { transform: translateY(0); opacity: 1; }
+    .card .body { padding: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+
+    .factory {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .kpi { background: rgba(255,255,255,.06); border-radius: 14px; padding: 16px; }
+    .kpi strong { font-size: 1.35rem; display: block; margin-bottom: 4px; }
+    .kpi span { color: var(--muted); font-size: .9rem; }
+
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .cat {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      min-height: 190px;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .cat::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 15%, rgba(2, 14, 28, 0.88) 100%);
+    }
+    .cat h4 {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 2;
+      margin: 0;
+      letter-spacing: .04em;
+    }
+
+    .footer-carousel { overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); padding: 14px 0; }
+    .ticker {
+      display: inline-flex;
+      gap: 30px;
+      min-width: 100%;
+      animation: ticker 18s linear infinite;
+      color: #c8e6ff;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .8rem;
+    }
+
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: .88rem; }
+
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes floatIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 980px) {
+      .card-track { grid-template-columns: repeat(2, 1fr); }
+      .factory { grid-template-columns: 1fr; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .menu { display: none; }
+      .slides, .carousel { height: 70vh; }
+      .slide-content { left: 6%; right: 6%; }
+      .card-track { grid-template-columns: 1fr; }
+      .categories { grid-template-columns: 1fr; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo">XIREN OUTDOOR</div>
+    <nav class="menu">
+      <a href="#featured">Featured</a>
+      <a href="#oem">OEM / ODM</a>
+      <a href="#categories">Categories</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero container">
+    <div class="carousel" id="heroCarousel">
+      <div class="slides">
+        <article class="slide">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1900&q=80" alt="Ocean and cliffs" />
+          <div class="slide-content">
+            <h1>Born By The Coast. Built For The Wild.</h1>
+            <p>海边蓝灵感，融合欧美户外结构美学，打造高端功能包袋与装备。</p>
+            <a class="btn" href="#categories">Explore Collection</a>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1900&q=80" alt="Premium outdoor scene" />
+          <div class="slide-content">
+            <h1>Premium Craftsmanship For Global Brands</h1>
+            <p>以国际标准管理生产流程，支持小批量打样到大货稳定交付。</p>
+            <a class="btn" href="#oem">OEM / ODM Service</a>
+          </div>
+        </article>
+        <article class="slide">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1900&q=80" alt="Mountain adventure" />
+          <div class="slide-content">
+            <h1>Advanced Outdoor Systems</h1>
+            <p>面向徒步、露营、旅行和通勤户外场景的全链路产品矩阵。</p>
+            <a class="btn" href="#featured">View Highlights</a>
+          </div>
+        </article>
+      </div>
+      <div class="dots"></div>
+    </div>
+  </section>
+
+  <section class="container" id="featured">
+    <h2>Feature Showcase</h2>
+    <p class="subtitle">高级卡片轮播展示核心系列，强调材质、结构、细节与品牌审美调性，适配 B2B 官网场景。</p>
+    <div class="card-track">
+      <article class="card"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="StormPro Pack"><div class="body"><h3>StormPro Expedition Pack</h3><p>高密防泼面料 + 模块化挂载系统。</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1526470608268-f674ce90ebd4?auto=format&fit=crop&w=900&q=80" alt="Coastal tent"><div class="body"><h3>Coastline Shelter Series</h3><p>海风环境抗拉结构，轻量与强度并存。</p></div></article>
+      <article class="card"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Travel bag"><div class="body"><h3>Urban Trail Duffle</h3><p>都市与户外双场景，兼顾美观与实用容量。</p></div></article>
+    </div>
+  </section>
+
+  <section class="container" id="oem">
+    <h2>OEM / ODM 工厂实力</h2>
+    <div class="factory">
+      <div class="panel">
+        <p class="subtitle">从趋势研究、结构开发、物料选型到质检出货，XIREN OUTDOOR 提供全链路高端定制服务，支持海外市场多标准认证。</p>
+        <ul>
+          <li>独立打样中心，72小时快速样品反馈</li>
+          <li>多条自动化车缝产线，稳定交期</li>
+          <li>AQL 质量体系，批次追踪与报告可视化</li>
+          <li>支持品牌共创：色卡、LOGO工艺、包装系统</li>
+        </ul>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><strong>20+</strong><span>Years Experience</span></div>
+        <div class="kpi"><strong>80,000</strong><span>Monthly Capacity</span></div>
+        <div class="kpi"><strong>45</strong><span>Export Countries</span></div>
+        <div class="kpi"><strong>98.7%</strong><span>On-time Delivery</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="categories">
+    <h2>Product Categories</h2>
+    <div class="categories">
+      <article class="cat"><img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=700&q=80" alt="Backpacks"><h4>Technical Backpacks</h4></article>
+      <article class="cat"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=80" alt="Tents"><h4>Tents & Shelter</h4></article>
+      <article class="cat"><img src="https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=700&q=80" alt="Accessories"><h4>Outdoor Accessories</h4></article>
+      <article class="cat"><img src="https://images.unsplash.com/photo-1529810313688-44ea1c2d81d3?auto=format&fit=crop&w=700&q=80" alt="Travel"><h4>Travel & Utility Bags</h4></article>
+    </div>
+  </section>
+</main>
+
+<section class="footer-carousel" id="contact">
+  <div class="ticker">XIREN OUTDOOR • OEM ODM • PREMIUM QUALITY • SUSTAINABLE MATERIALS • GLOBAL SHIPPING • HIGH-END OUTDOOR STYLE • XIREN OUTDOOR • OEM ODM • PREMIUM QUALITY • SUSTAINABLE MATERIALS • GLOBAL SHIPPING • HIGH-END OUTDOOR STYLE •</div>
+</section>
+
+<footer class="container">
+  <p>© 2026 XIREN OUTDOOR. Crafted for premium outdoor brands worldwide.</p>
+</footer>
+
+<script>
+  const slidesEl = document.querySelector('.slides');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dotsWrap = document.querySelector('.dots');
+  let idx = 0;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function go(i) {
+    idx = i;
+    slidesEl.style.transform = `translateX(-${i * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, n) => d.classList.toggle('active', n === i));
+  }
+
+  setInterval(() => go((idx + 1) % slides.length), 5200);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('reveal');
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.card').forEach(card => io.observe(card));
+</script>
+</body>
+</html>
